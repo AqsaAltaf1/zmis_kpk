@@ -1,0 +1,2 @@
+class DistHcExpense < ApplicationRecord
+end

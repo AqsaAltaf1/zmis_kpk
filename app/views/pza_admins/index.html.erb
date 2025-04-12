@@ -1,0 +1,347 @@
+<div class="content">
+	<%= render "layouts/navbar"%>
+</div>  
+<div class="container-fluid mb-5" style="background-color: hsl(218.77deg 61.8% 94.2%); height: 100vh; overflow-y: auto;">
+      
+	<div class="d-flex justify-content-between align-items-center mt-3">
+		<h5 style="font-size: 2.25rem; font-weight: 400; margin-top: 10px;">Welcome to Provincial Zakat Administration (PZA) Dashboard</h5>
+		<%= link_to "+Fund Deposit To PZF", new_pzf_fund_path, class: "btn btn-primary", data: { turbo_frame: "remote_modal" }%>
+	</div>
+
+	<div class="row mt-3">
+		<div class="col-md-4">
+			<div class="card mb-3" style="max-width: 540px;">
+				<div class="row g-0 align-items-center">
+					<div class="col-md-2 text-start ps-4">
+						<i class="fas fa-file-invoice-dollar fa-3x text-primary"></i>
+					</div>
+					<div class="col-md-10">
+						<div class="card-body text-end">
+							<h5 class="card-title" style="font-size: 1.2rem;">Total Fund at PZF A/C #03</h5>
+							<h6 class="text-primary">277,809,118.00</h6>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="col-md-4">
+			<div class="card mb-3" style="max-width: 540px;">
+				<div class="row g-0 align-items-center">
+					<div class="col-md-2 text-start ps-4">
+						<i class="fas fa-money-bill-wave fa-3x text-success"></i>
+					</div>
+					<div class="col-md-10">
+						<div class="card-body text-end">
+							<h5 class="card-title" style="font-size: 1.2rem;">Total Expenditure from PZF A/C #03</h5>
+							<h6 class="text-success">5,428,394,507.00</h6>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="col-md-4">
+			<div class="card mb-3" style="max-width: 540px;">
+				<div class="row g-0 align-items-center">
+					<div class="col-md-2 text-start ps-4">
+						<i class="fas fa-wallet fa-3x text-danger"></i>
+					</div>
+					<div class="col-md-10">
+						<div class="card-body text-end">
+							<h5 class="card-title" style="font-size: 1.2rem;">PZF Balance as of Today</h5>
+							<h6 class="text-danger">-5,150,585,389.00</h6>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+    
+  <h5 class="mt-4">Provincial Zakat Administration Releases During 2021-22</h5>
+  <div class="row mt-3">
+    <div class="col-md-4">
+      <div class="card mb-3" style="max-width: 540px;">
+        <div class="row g-0 align-items-center">
+          <div class="col-md-2 text-start ps-4">
+            <i class="fas fa-coins fa-3x text-success"></i>
+          </div>
+          <div class="col-md-10">
+            <div class="card-body text-end">
+              <h5 class="card-title" style="font-size: 1.2rem;">PZA Fund for the Year 2021-22</h5>
+              <h6 class="text-success">1,290,819,400.00</h6>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card mb-3" style="max-width: 540px;">
+        <div class="row g-0 align-items-center">
+          <div class="col-md-2 text-start ps-4">
+            <i class="fas fa-coins fa-3x text-success"></i>
+          </div>
+          <div class="col-md-10">
+            <div class="card-body text-end">
+              <h5 class="card-title" style="font-size: 1.2rem;">PZA Releases During Year 2021-22</h5>
+              <h6 class="text-success">1,290,819,400.00</h6>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card mb-3" style="max-width: 540px;">
+        <div class="row g-0 align-items-center">
+          <div class="col-md-2 text-start ps-4">
+            <i class="fas fa-balance-scale fa-3x text-danger"></i>
+          </div>
+          <div class="col-md-10">
+            <div class="card-body text-end">
+              <h5 class="card-title" style="font-size: 1.2rem;">PZA Fund Balance</h5>
+              <h6 class="text-danger">0.00</h6>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <h5 class="mt-4">Fund Allocation/Utilization Summary</h5>
+  <div class="row mt-3">
+    <div class="col-md-4">
+      <div class="card mb-3" style="max-width: 540px;">
+        <div class="row g-0 align-items-center">
+          <div class="col-md-2 text-start ps-4">
+            <i class="fas fa-landmark fa-3x text-success"></i>
+          </div>
+          <div class="col-md-10">
+              <div class="card-body text-end">
+                <h5 class="card-title" style="font-size: 1.2rem;">Districts Allocation During 2021-22</h5>
+                <h6 class="text-success">1,226,673,000.00</h6>
+              </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card mb-3" style="max-width: 540px;">
+        <div class="row g-0 align-items-center">
+          <div class="col-md-2 text-start ps-4">
+            <i class="fas fa-hospital fa-3x text-success"></i>
+          </div>
+          <div class="col-md-10">
+            <div class="card-body text-end">
+              <h5 class="card-title" style="font-size: 1.2rem;">District Utilization During 2021-22</h5>
+              <h6 class="text-success">64,050,000.00</h6>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card mb-3" style="max-width: 540px;">
+        <div class="row g-0 align-items-center">
+          <div class="col-md-2 text-start ps-4">
+            <i class="fas fa-hospital fa-3x text-success"></i>
+          </div>
+          <div class="col-md-10">
+              <div class="card-body text-end">
+                <h5 class="card-title" style="font-size: 1.2rem;">Balance After Utilization During 2021-22</h5>
+                <h6 class="text-success">64,050,000.00</h6>
+              </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row mt-3">
+    <div class="col-md-4">
+      <div class="card mb-3" style="max-width: 540px;">
+        <div class="row g-0 align-items-center">
+          <div class="col-md-2 text-start ps-4">
+            <i class="fas fa-landmark fa-3x text-success"></i>
+          </div>
+          <div class="col-md-10">
+            <div class="card-body text-end">
+              <h5 class="card-title" style="font-size: 1.2rem;">Prov-Hospitals Allocation During 2021-22</h5>
+              <h6 class="text-success">1,226,673,000.00</h6>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card mb-3" style="max-width: 540px;">
+        <div class="row g-0 align-items-center">
+          <div class="col-md-2 text-start ps-4">
+            <i class="fas fa-hospital fa-3x text-success"></i>
+          </div>
+          <div class="col-md-10">
+            <div class="card-body text-end">
+              <h5 class="card-title" style="font-size: 1.2rem;">Hospital Utilization During 2021-22</h5>
+              <h6 class="text-success">64,050,000.00</h6>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card mb-3" style="max-width: 540px;">
+        <div class="row g-0 align-items-center">
+          <div class="col-md-2 text-start ps-4">
+            <i class="fas fa-hospital fa-3x text-success"></i>
+          </div>
+          <div class="col-md-10">
+            <div class="card-body text-end">
+              <h5 class="card-title" style="font-size: 1.2rem;">Balance After Utilization During 2021-22</h5>
+              <h6 class="text-success">64,050,000.00</h6>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mb-3" style="width: 80%; margin: auto;">
+    <div class="section-header" data-target="#financial-year-section" >
+      Allocate Financial Year and Installment
+      <i class="fas fa-minus" style="display: none;"></i>
+      <i class="fas fa-plus"></i>
+    </div>
+    <div id="financial-year-section" class="form-container" style="display: none;">
+      <select class="form-control mb-2">
+        <option>---Select Financial Year---</option>
+      </select>
+      <div class="form-check">
+        <input class="form-check-input" type="radio" name="installment" id="install1">
+        <label class="form-check-label" for="install1">Installment 1</label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="radio" name="installment" id="install2">
+        <label class="form-check-label" for="install2">Installment 2</label>
+      </div>
+      <button class="btn btn-primary mt-2">Allocate Year/Installment</button>
+    </div>
+  </div>
+  <!-- Provincial Search -->
+  <div class="mb-3" style="width: 80%; margin: auto;">
+    <div class="section-header" data-target="#provincial-section">
+      Provincial Zakat Fund Head-wise Search
+      <i class="fas fa-minus" style="display: none;"></i>
+      <i class="fas fa-plus"></i>
+    </div>
+    <div id="provincial-section" class="form-container" style="display: none;">
+      <select class="form-control mb-2">
+          <option>--- Select ----</option>
+      </select>
+      <input type="date" class="form-control mb-2">
+      <button class="btn btn-success">Search</button>
+    </div>
+  </div>
+
+  <!-- District-wise Search -->
+  <div class="mb-3" style="width: 80%; margin: auto;">
+    <div class="section-header" data-target="#district-section">
+      District-wise Search
+      <i class="fas fa-plus"></i>
+      <i class="fas fa-minus" style="display: none;"></i>
+    </div>
+    <div id="district-section" class="form-container" style="display: none;">
+      <select class="form-control mb-2">
+        <option>Select District</option>
+      </select>
+      <input type="date" class="form-control mb-2">
+      <button class="btn btn-success">Search</button>
+    </div>
+  </div>
+
+  <!-- Hospital-wise Search -->
+  <div class="mb-3" style="width: 80%; margin: auto;">
+    <div class="section-header" data-target="#hospital-section">
+      Hospital-wise Search
+      <i class="fas fa-plus"></i>
+      <i class="fas fa-minus" style="display: none;"></i>
+    </div>
+    <div id="hospital-section" class="form-container mb-5" style="display: none;">
+      <select class="form-control mb-2">
+        <option>--- Select Hospital ---</option>
+      </select>
+      <input type="date" class="form-control mb-2">
+      <button class="btn btn-success">Search</button>
+    </div>
+  </div>
+<div class="data-table card p-4 mb-5">
+<%= render partial: "pzf_funds/all_pzf_fund"%>
+</div>
+</div>
+
+
+<style>
+  .section-header {
+    background-color: #007bff;
+    color: white;
+    padding: 10px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+  }
+  .section-header i {
+    transition: transform 0.3s ease-in-out;
+  }
+  .collapsed .section-header i {
+    transform: rotate(180deg);
+  }
+  .form-container {
+    background: #f8f9fa;
+    padding: 15px;
+    border: 1px solid #ddd;
+  }
+  .card {
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  }
+  .header {
+    background-color: #007bff;
+    color: white;
+    padding: 15px;
+    font-size: 20px;
+    font-weight: bold;
+  }
+  .btn-custom {
+    background-color: #007bff;
+    color: white;
+    border: none;
+  }
+  .icon {
+    font-size: 24px;
+  }      
+</style>
+
+<script>
+$(document).ready(function () {
+  $(".section-header").click(function () {
+    let targetId = $(this).attr("data-target");
+    let target = $(targetId);
+
+    // If this section is already open, close it
+    if (target.is(":visible")) {
+      target.slideUp();
+      $(this).find(".fa-minus").hide();
+      $(this).find(".fa-plus").show();
+    } else {
+      // Close all sections
+      $(".form-container").slideUp();
+      $(".section-header .fa-minus").hide();
+      $(".section-header .fa-plus").show();
+
+      // Open the clicked one
+      target.slideDown();
+      $(this).find(".fa-minus").show();
+      $(this).find(".fa-plus").hide();
+    }
+  });
+});
+
+
+</script>

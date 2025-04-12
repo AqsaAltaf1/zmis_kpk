@@ -1,0 +1,2 @@
+module MaMustahiqeensHelper
+end

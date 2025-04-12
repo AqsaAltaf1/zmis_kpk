@@ -1,0 +1,2 @@
+class LzcList < ApplicationRecord
+end

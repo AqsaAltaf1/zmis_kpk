@@ -1,0 +1,2 @@
+module MustahiqeensHelper
+end

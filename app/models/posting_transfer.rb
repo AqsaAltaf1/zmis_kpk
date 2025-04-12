@@ -1,0 +1,2 @@
+class PostingTransfer < ApplicationRecord
+end

@@ -1,0 +1,98 @@
+<%= form_with model: @pzf_fund, url: pzf_funds_path, method: :post, do |f| %>
+
+  <div class="mb-3 row">
+    <label class="col-md-4 col-form-label">Amount Received <span class="required">*</span></label>
+    <div class="col-md-8">
+      <%= number_field_tag :payment_received, nil, class: "form-control", required: true %>
+    </div>
+  </div>
+
+  <div class="mb-3 row">
+    <label class="col-md-4 col-form-label">Cheque/Chalan # <span class="required">*</span></label>
+    <div class="col-md-8">
+      <%= text_field_tag :cheque_no, nil, class: "form-control" %>
+    </div>
+  </div>
+
+  <div class="mb-3 row">
+    <label class="col-md-4 col-form-label">Cheque/Chalan Date <span class="required">*</span></label>
+    <div class="col-md-8">
+      <%= date_field_tag :cheque_date, Date.today, class: "form-control datetimepicker-input", required: true %>
+    </div>
+  </div>
+
+  <div class="mb-3 row">
+    <label class="col-md-4 col-form-label">Financial Year <span class="required">*</span></label>
+    <div class="col-md-8">
+      <%= text_field_tag :financial_year, @getfinancial_year, class: "form-control", readonly: true %>
+    </div>
+  </div>
+
+  <div class="mb-3 row">
+    <label class="col-md-4 col-form-label">Payment Received From</label>
+    <div class="col-md-8">
+      <%= select_tag :payment_rec_from, options_for_select([["---Select One----", ""], ["Ehsaas", "Ehsaas"], ["As Un-Spent Balance From Districts", "District"], ["As Un-Spent Balance From Hospitals", "Hospital"], ["Any Other Resource", "Other"]]), class: "form-control", onchange: "toggleShared();" %>
+    </div>
+  </div>
+
+  <div id="district_list" style="display:none;">
+    <div class="mb-3 row">
+      <label class="col-md-4 col-form-label">Select District</label>
+      <div class="col-md-8">
+        <%= select_tag :district, options_from_collection_for_select(District.all || [], "id", "district_name"), include_blank: "---Select One----", class: "form-control" %>
+      </div>
+    </div>
+  </div>
+
+  <div id="hospital_list" style="display:none;">
+    <div class="mb-3 row">
+      <label class="col-md-4 col-form-label">Select Hospital</label>
+      <div class="col-md-8">
+        <%= select_tag :hospital, options_from_collection_for_select(HospitalUser.all || [], "id", "name"), include_blank: "---Select One----", class: "form-control" %>
+      </div>
+    </div>
+  </div>
+
+  <div id="health_account_head" style="display:none;">
+    <div class="mb-3 row">
+      <label class="col-md-4 col-form-label">Hospital Account Head (Provincial)</label>
+      <div class="col-md-8">
+        <%= select_tag :hosp_acc_head, options_for_select([["---Select One----", ""], ["Regular Health Care", "Regular Health Care"], ["Special Health Program", "Special Health Program"], ["Any Other resource", "Other resources"]]), class: "form-control" %>
+      </div>
+    </div>
+  </div>
+
+  <div id="accounthead" style="display:none;">
+    <div class="mb-3 row">
+      <label class="col-md-4 col-form-label">Head of Account</label>
+      <div class="col-md-8">
+        <%= select_tag :dist_acc_head, options_from_collection_for_select(HoaList.all || [], "zakat_head", "zakat_head"), include_blank: "---Select One----", class: "form-control" %>
+      </div>
+    </div>
+  </div>
+
+  <div class="mb-3 row">
+    <label class="col-md-4 col-form-label">Description/Remarks</label>
+    <div class="col-md-8">
+      <%= text_area_tag :remarks, nil, class: "form-control", rows: 3 %>
+    </div>
+  </div>
+
+  <div class="modal-footer">
+    <%= submit_tag "Submit", class: "btn btn-success" %>
+    <button type="reset" class="btn btn-warning">Reset</button>
+    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+  </div>
+
+<% end %>
+<script>
+function toggleShared() {
+  let selectedOption = document.getElementById("payment_rec_from").value;
+  
+  document.getElementById("district_list").style.display = selectedOption === "District" ? "block" : "none";
+  document.getElementById("hospital_list").style.display = selectedOption === "Hospital" ? "block" : "none";
+  document.getElementById("health_account_head").style.display = selectedOption === "Hospital" ? "block" : "none";
+  document.getElementById("accounthead").style.display = selectedOption === "District" ? "block" : "none";
+}
+
+</script>

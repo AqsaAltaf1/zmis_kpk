@@ -1,0 +1,2 @@
+class AdminexpPaymentMonth < ApplicationRecord
+end

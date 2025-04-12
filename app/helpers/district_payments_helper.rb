@@ -1,0 +1,2 @@
+module DistrictPaymentsHelper
+end

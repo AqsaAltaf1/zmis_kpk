@@ -1,0 +1,2 @@
+class PzaFund < ApplicationRecord
+end

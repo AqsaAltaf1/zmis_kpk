@@ -1,0 +1,2 @@
+class PtTreatment < ApplicationRecord
+end

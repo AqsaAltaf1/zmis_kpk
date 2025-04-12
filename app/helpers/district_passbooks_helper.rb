@@ -1,0 +1,2 @@
+module DistrictPassbooksHelper
+end

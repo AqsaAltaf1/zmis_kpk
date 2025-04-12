@@ -1,0 +1,2 @@
+class HcMustahiqeen < ApplicationRecord
+end

@@ -1,0 +1,2 @@
+class Masterfield < ApplicationRecord
+end

@@ -1,0 +1,2 @@
+module MasterfieldsHelper
+end

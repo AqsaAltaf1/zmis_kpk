@@ -1,0 +1,97 @@
+<div class="content">
+  <%= render "layouts/navbar" %>
+</div>
+<div class="container-fluid" style="background-color: hsl(218.77deg 61.8% 94.2%); height: 100vh; overflow-y: auto;">
+  <h2 class="mt-3 mb-3 text-black">Provincial Zakat Administration (PZA) Yearly Fund Allocation</h2>
+  <div class="row mt-3">
+    <!-- Fund Available at PZF A/C -->
+    <div class="col-md-5">
+      <div class="card mb-3" style="max-width: 540px; height: 110px;">
+        <div class="row g-0 align-items-center">
+          <div class="col-md-2 text-start ps-4">
+            <i class="fas fa-credit-card fa-3x text-primary"></i>
+          </div>
+          <div class="col-md-10">
+            <div class="card-body ms-2">
+              <h5 class="card-title" style="font-size: 1.2rem;">Fund Available at PZF A/C</h5>
+              <h6 class="text-black text-end"><%= @total_pzf_received - @total_pzf_releases %></h6>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Amount Reserve for the year -->
+    <div class="col-md-5">
+      <div class="card mb-3" style="max-width: 540px; height: 110px;">
+        <div class="row g-0 align-items-center">
+          <div class="col-md-2 text-start ps-4">
+            <i class="fas fa-piggy-bank fa-3x text-success"></i>
+          </div>
+          <div class="col-md-10">
+            <div class="card-body ms-2">
+              <h5 class="card-title" style="font-size: 1.2rem;">Amount Reserve for the year</h5>
+              <h6 class="text-black text-end"><%= @total_pzf_received %></h6>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <%= form_with model: PzaYearlyFundAllocation.new, local: true do |form| %>
+    <h2 class="mt-3 mb-3 text-black">Add Yearly Fund Allocation</h2>
+    <div class="form-group row mt-3">
+    <%= form.label :available_amount, "Available Amount", class: "col-md-3 col-form-label" %>
+    <div class="col-md-5">
+      <div class="form-control-plaintext" style="background-color: #e9ecef; padding: 0.375rem 0.75rem;">
+        <%= @total_pzf_received - @total_pzf_releases %>
+      </div>
+    </div>
+  </div>
+  
+
+  
+
+    <!-- Yearly Fund -->
+    <div class="form-group row mt-3">
+      <%= form.label :yearly_fund, "Yearly Fund", class: "col-md-3 col-form-label" %>
+      <div class="col-md-5">
+        <%= form.number_field :yearly_fund, class: "form-control", placeholder: "Enter Yearly Fund", required: true, min: 0, step: "any", max: @total_pzf_received %>
+      </div>
+    </div>
+
+    <% current_financial_year = if Date.today.month >= 7
+      "#{Date.today.year}-#{Date.today.year + 1}"
+    else
+      "#{Date.today.year - 1}-#{Date.today.year}"
+    end %>
+
+    <!-- Financial Year -->
+    <div class="form-group row mt-3">
+      <%= form.label :financial_year, "Financial Year", class: "col-md-3 col-form-label" %>
+      <div class="col-md-5">
+        <%= hidden_field_tag "pza_yearly_fund_allocation[financial_year]", current_financial_year %>
+        <input type="text" class="form-control" value="<%= current_financial_year %>" disabled>
+      </div>
+    </div>
+
+    <!-- Remarks -->
+    <div class="form-group row mt-3">
+      <%= form.label :remarks, "Remarks", class: "col-md-3 col-form-label" %>
+      <div class="col-md-5">
+        <%= form.text_area :remarks, class: "form-control", placeholder: "Enter Remarks", required: true, rows: 2 %>
+      </div>
+    </div>
+
+    <%= form.hidden_field :add_date, value: Date.today %>
+    <%= form.hidden_field :status, value: 1 %>
+
+    <!-- Submit Button -->
+    <div class="form-group row mt-4">
+      <div class="col-md-8 offset-md-3">
+        <%= form.submit "Submit", class: "btn btn-success" %>
+      </div>
+    </div>
+  <% end %>
+</div>

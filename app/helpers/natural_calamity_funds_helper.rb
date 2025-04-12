@@ -1,0 +1,2 @@
+module NaturalCalamityFundsHelper
+end

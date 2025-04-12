@@ -1,0 +1,2 @@
+module HcMustahiqeensHelper
+end

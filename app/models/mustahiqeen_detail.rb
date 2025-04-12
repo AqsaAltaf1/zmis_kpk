@@ -1,0 +1,2 @@
+class MustahiqeenDetail < ApplicationRecord
+end

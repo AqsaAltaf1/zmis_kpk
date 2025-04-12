@@ -1,0 +1,49 @@
+<div class="card-header text-black"><h2>Manage Existing District Users</h2></div>
+<div class="card-body">
+  <table id="district-table" class="table table-bordered table-striped text-center">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>District Name</th>
+        <th>Username</th>
+        <th>NOB</th>
+        <th>LZCs</th>
+        <th>Status</th>
+        <th>Edit</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% District.all.each_with_index do |district, index| %>
+        <tr>
+          <td><%= index + 1 %></td>
+          <td><%= district.district_name %></td>
+          <td><%= district.username %></td>
+          <td><%= district.nob %></td>
+          <td><%= district.number_of_lzc %></td>
+          <td id="status-<%= district.id %>" class="<%= district.status == 1 ? 'text-success' : 'text-danger' %> fw-bold" style="cursor: pointer;">
+            <%= district.status == 1 ? 'Active' : 'Inactive' %>
+          </td>
+          <td>
+            <%= link_to edit_district_path(district), class: "btn btn-success", data: { turbo_frame: "remote_modal" } do %>
+              <i class="fas fa-edit"></i>
+            <% end %>
+          </td>      
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+<script>
+  $(document).ready(function() {
+    // Initialize DataTables with pagination and search functionality
+    $('#district-table').DataTable({
+      "paging": true,          // Enable pagination
+      "searching": true,       // Enable search box
+      "lengthChange": false,   // Disable length change (number of records to display)
+      "info": true,            // Display information about table
+      "ordering": true,        // Enable column sorting
+      "autoWidth": false       // Disable auto width for better control
+    });
+  });
+
+</script>

@@ -1,0 +1,61 @@
+<div class="card-header text-black"><h2>Payment Recieved/Deposit in PZF Account</h2></div>
+<div class="card-body">
+  <table id="pzf-table" class="table table-bordered table-striped text-center">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Payment Received</th>
+        <th>Cheque No</th>
+        <th>Cheque Date</th>
+        <th>Financial Year</th>
+        <th>Received From</th>
+        <th>Account Head</th>
+        <th>Remarks</th>
+        <th>Status</th>
+        <th>Edit</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% PzfFund.all.each_with_index do |fund, index| %>
+        <tr>
+          <td><%= index + 1 %></td>
+          <td><%= fund.payment_received %></td>
+          <td><%= fund.cheque_no %></td>
+          <td><%= fund.cheque_date %></td>
+          <td><%= fund.financial_year %></td>
+          <% if fund.payment_rec_from == "District" %>
+           <td><strong>District:</strong> <%= District.find(fund.district_id).district_name || "-" %><br></td>
+            <td><%= fund.dist_account_head.presence || "-" %></td>
+          <% elsif fund.payment_rec_from == "Hospital" %>
+            <td><strong>Hospital:</strong><%= HospitalUser.find(fund.hospital_id).hospital_name || "-" %><br></td>
+            <td><%= fund.hos_account_head.presence || "-" %></td>
+          <% else %>  
+            <td><%= fund.payment_rec_from%></td>
+            <td>Nil</td>
+          <% end %>
+          <td><%= fund.remarks %></td>
+          <td id="status-<%= fund.id %>" class="<%= fund.status == 1 ? 'text-success' : 'text-danger' %> fw-bold" style="cursor: pointer;">
+            <%= fund.status == 1 ? 'Active' : 'Inactive' %>
+          </td>
+          <td>
+            <%= link_to edit_pzf_fund_path(fund), class: "btn btn-primary", data: { turbo_frame: "remote_modal" } do %>
+              <i class="fas fa-edit"></i>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+<script>
+  $(document).ready(function() {
+    $('#pzf-table').DataTable({
+      paging: true,
+      searching: true,
+      lengthChange: false,
+      info: true,
+      ordering: true,
+      autoWidth: false
+    });
+  });
+</script>

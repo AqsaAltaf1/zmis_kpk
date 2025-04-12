@@ -1,0 +1,2 @@
+class MustahiqeenPayment < ApplicationRecord
+end

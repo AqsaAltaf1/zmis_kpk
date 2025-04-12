@@ -1,0 +1,2 @@
+class HospitalPayment < ApplicationRecord
+end

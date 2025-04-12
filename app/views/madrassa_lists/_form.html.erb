@@ -1,0 +1,51 @@
+<%= form_with model: MadrassaList.new, local: true do |form| %>
+  <h2 class="mt-3 mb-3 text-black">Add New Madrassa</h2>
+
+  <div class="form-group row mt-3">
+    <%= form.label :madrassa_name, "Madrassa Name", class: "col-md-3 col-form-label" %>
+    <div class="col-md-5">
+      <%= form.text_field :madrassa_name, class: "form-control", placeholder: "Enter Madrassa Name", required: true %>
+    </div>
+  </div>
+
+  <div class="form-group row mt-3" data-controller="dynamic-lzc">
+    <%= form.label :district_id, "District", class: "col-md-3 col-form-label" %>
+    <div class="col-md-5">
+      <%= form.collection_select :district_id, District.all, :id, :district_name,
+        { prompt: "Select District" },
+        { class: "form-control", required: true, data: { action: "change->dynamic-lzc#updateLzcList" } } %>
+    </div>
+  </div>
+
+  <div class="form-group row mt-3" data-controller="dynamic-lzc">
+    <%= form.label :lzc_id, "LZC", class: "col-md-3 col-form-label" %>
+    <div class="col-md-5">
+    <%= form.collection_select :lzc_id, [], :id, :lzc_name, 
+          { prompt: "Select LZC" },
+          { class: "form-control" } %>
+    </div>
+  </div>
+
+  <div class="form-group row mt-3">
+    <%= form.label :address, "Address", class: "col-md-3 col-form-label" %>
+    <div class="col-md-5">
+      <%= form.text_field :address, class: "form-control", placeholder: "Enter Address", required: true %>
+    </div>
+  </div>
+
+  <div class="form-group row mt-3">
+    <%= form.label :status, "Status", class: "col-md-3 col-form-label" %>
+    <div class="col-md-5">
+      <%= form.select :status, options_for_select([["Active", 1], ["Inactive", 0]], selected: 1), class: "form-control", include_blank: false %>
+    </div>
+  </div>
+
+  <div class="form-group row mt-3">
+    <%= form.label :add_date, "Add Date", class: "col-md-3 col-form-label" %>
+    <div class="col-md-5">
+      <%= form.date_field :add_date, class: "form-control", required: true %>
+    </div>
+  </div>
+
+  <%= form.submit "Submit", class: "btn btn-success mt-3" %>
+<% end %>

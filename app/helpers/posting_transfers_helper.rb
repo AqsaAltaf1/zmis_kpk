@@ -1,0 +1,2 @@
+module PostingTransfersHelper
+end

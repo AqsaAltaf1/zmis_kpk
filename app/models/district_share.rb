@@ -1,0 +1,2 @@
+class DistrictShare < ApplicationRecord
+end

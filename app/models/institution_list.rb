@@ -1,0 +1,2 @@
+class InstitutionList < ApplicationRecord
+end

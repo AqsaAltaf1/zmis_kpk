@@ -1,0 +1,2 @@
+class RepeatedPtList < ApplicationRecord
+end

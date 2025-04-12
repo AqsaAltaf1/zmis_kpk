@@ -1,0 +1,46 @@
+<div class="card-header text-black"><h2>Manage Existing Users</h2></div>
+<div class="card-body">
+  <table id="user-table" class="table table-bordered table-striped text-center">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Full Name</th>
+        <th>Username</th>
+        <th>Role</th>
+        <th>Status</th>
+        <th>Edit</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% User.all.each_with_index do |user, index| %>
+        <tr>
+          <td><%= index + 1 %></td>
+          <td><%= user.entity_name %></td>
+          <td><%= user.username %></td>
+          <td><%= user.role %></td>
+          <td id="status-<%= user.id %>" class="<%= user.status == true ? 'text-success' : 'text-danger' %> fw-bold" style="cursor: pointer;">
+            <%= user.status == true ? 'Active' : 'Inactive' %>
+          </td>
+          <td>
+            <%= link_to edit_user_path(user), class: "btn btn-success", data: { turbo_frame: "remote_modal" } do %>
+              <i class="fas fa-edit"></i>
+            <% end %>
+          </td>      
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+
+<script>
+  $(document).ready(function() {
+    $('#user-table').DataTable({
+      "paging": true,
+      "searching": true,
+      "lengthChange": false,
+      "info": true,
+      "ordering": true,
+      "autoWidth": false
+    });
+  });
+</script>

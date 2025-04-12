@@ -1,0 +1,2 @@
+class NaturalCalamityFund < ApplicationRecord
+end

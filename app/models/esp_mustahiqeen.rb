@@ -1,0 +1,2 @@
+class EspMustahiqeen < ApplicationRecord
+end

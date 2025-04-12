@@ -1,0 +1,2 @@
+class DiseaseList < ApplicationRecord
+end

@@ -1,0 +1,2 @@
+class PzfFund < ApplicationRecord
+end

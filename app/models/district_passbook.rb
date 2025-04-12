@@ -1,0 +1,2 @@
+class DistrictPassbook < ApplicationRecord
+end

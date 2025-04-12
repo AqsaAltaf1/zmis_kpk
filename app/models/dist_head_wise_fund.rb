@@ -1,0 +1,2 @@
+class DistHeadWiseFund < ApplicationRecord
+end

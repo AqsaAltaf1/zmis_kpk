@@ -1,0 +1,103 @@
+<%= render "layouts/remote_modal", title: "Allocate Funt to PZF" do %>
+  <%= form_with(model: @pzf_fund, data: { turbo: true, controller: "toggle-fields" }) do |f| %>
+
+    <div class="mb-3 row">
+      <label class="col-md-4 col-form-label">Amount Received <span class="required">*</span></label>
+      <div class="col-md-8">
+        <%= f.number_field :payment_received, class: "form-control", required: true %>
+      </div>
+    </div>
+
+    <div class="mb-3 row">
+      <label class="col-md-4 col-form-label">Cheque/Chalan # <span class="required">*</span></label>
+      <div class="col-md-8">
+        <%= f.text_field :cheque_no, class: "form-control" %>
+      </div>
+    </div>
+
+    <div class="mb-3 row">
+      <label class="col-md-4 col-form-label">Cheque/Chalan Date <span class="required">*</span></label>
+      <div class="col-md-8">
+        <%= f.date_field :cheque_date, class: "form-control datetimepicker-input", required: true %>
+      </div>
+    </div>
+
+    <div class="mb-3 row">
+      <label class="col-md-4 col-form-label">Financial Year <span class="required">*</span></label>
+      <div class="col-md-8">
+        <%= f.select :financial_year, 
+        options_for_select(financial_years_options, @getfinancial_year), 
+        class: "form-control" %>      
+      </div>
+    </div>
+    <div class="mb-3 row">
+      <label class="col-md-4 col-form-label">Payment Received From</label>
+      <div class="col-md-8">
+        <%= f.select :payment_rec_from, 
+            options_for_select([["---Select One----", ""], ["Ehsaas", "Ehsaas"], ["As Un-Spent Balance From Districts", "District"], ["As Un-Spent Balance From Hospitals", "Hospital"], ["Any Other Resource", "Other"]]), 
+            {}, 
+            class: "form-control", 
+            data: { action: "change->toggle-fields#toggleFields", toggle_fields_target: "source" } %>
+      </div>
+    </div>
+
+   <div data-toggle-fields-target="districtFields" class="d-none">
+    <div class="mb-3 row">
+      <label class="col-md-4 col-form-label">Select District</label>
+      <div class="col-md-8">
+        <%= f.select :district_id, 
+          options_from_collection_for_select(District.all, "id", "district_name"),
+          { include_blank: "---Select One----" },
+          class: "form-control",
+          data: { toggle_fields_target: "districtSelect" } %>
+      </div>
+    </div>
+  </div>
+
+  <div data-toggle-fields-target="hospitalFields" class="d-none">
+    <div class="mb-3 row">
+      <label class="col-md-4 col-form-label">Select Hospital</label>
+      <div class="col-md-8">
+        <%= f.select :hospital_id, 
+          options_from_collection_for_select(HospitalUser.all, "id", "name"),
+          { include_blank: "---Select One----" },
+          class: "form-control",
+          data: { toggle_fields_target: "hospitalSelect" } %>
+      </div>
+    </div>
+  </div>
+
+    <div data-toggle-fields-target="healthAccountHead">
+      <div class="mb-3 row">
+        <label class="col-md-4 col-form-label">Hospital Account Head (Provincial)</label>
+        <div class="col-md-8">
+          <%= f.select :hos_account_head, options_for_select([["---Select One----"], ["Regular Health Care", "Regular Health Care"], ["Special Health Program", "Special Health Program"], ["Any Other resource", "Other resources"]]), class: "form-control" %>
+        </div>
+      </div>
+    </div>
+
+    <div data-toggle-fields-target="accountHead">
+      <div class="mb-3 row">
+        <label class="col-md-4 col-form-label">Head of Account</label>
+        <div class="col-md-8">
+          <%= f.select :dist_account_head, options_from_collection_for_select(HoaList.all, "zakat_head", "zakat_head"), include_blank: "---Select One----", class: "form-control" %>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="mb-3 row">
+      <label class="col-md-4 col-form-label">Description/Remarks</label>
+      <div class="col-md-8">
+        <%= f.text_area :remarks, class: "form-control", rows: 3 %>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <%= f.submit "Submit", class: "btn btn-success" %>
+      <button type="button" class="btn btn-secondary" data-action="click->remote-modal#hideModal" data-bs-dismiss="modal" aria-label="Close" data-action="click->remote-modal#hideModal">Cancel</button>
+    </div>
+
+  <% end %>
+<% end %>
+

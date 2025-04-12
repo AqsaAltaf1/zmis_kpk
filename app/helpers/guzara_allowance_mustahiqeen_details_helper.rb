@@ -1,0 +1,2 @@
+module GuzaraAllowanceMustahiqeenDetailsHelper
+end

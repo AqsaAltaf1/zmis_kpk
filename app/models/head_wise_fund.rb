@@ -1,0 +1,2 @@
+class HeadWiseFund < ApplicationRecord
+end

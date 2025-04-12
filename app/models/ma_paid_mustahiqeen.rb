@@ -1,0 +1,2 @@
+class MaPaidMustahiqeen < ApplicationRecord
+end

@@ -1,0 +1,2 @@
+class PzfDisbursement < ApplicationRecord
+end

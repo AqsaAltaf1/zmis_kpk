@@ -1,0 +1,2 @@
+module HoaListsHelper
+end

@@ -1,0 +1,2 @@
+module MaPaidMustahiqeensHelper
+end

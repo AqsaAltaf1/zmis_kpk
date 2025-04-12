@@ -1,0 +1,2 @@
+class DistrictPayment < ApplicationRecord
+end

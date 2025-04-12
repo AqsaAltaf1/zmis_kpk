@@ -1,0 +1,2 @@
+class GuzaraAllowanceMustahiqeen < ApplicationRecord
+end

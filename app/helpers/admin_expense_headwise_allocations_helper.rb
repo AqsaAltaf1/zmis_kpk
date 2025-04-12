@@ -1,0 +1,2 @@
+module AdminExpenseHeadwiseAllocationsHelper
+end
