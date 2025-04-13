@@ -1,0 +1,70 @@
+<%= form_with model: YearInstallment.new, url: year_installments_path, local: true, html: { class: 'form-inline form-label-left' } do |f| %>
+  <div class="row">
+    <div class="col-md-3">
+      <div class="form-group">
+        <%= f.select :financial_year,
+          options_for_select(
+            (0..5).map { |i|
+              y = Date.today.year - i
+              fy = "#{y}-#{(y + 1).to_s[-2..]}"
+              [fy, fy]
+            }
+          ),
+          { include_blank: "---Select Financial Year---" },
+          { class: "form-control", required: true }
+        %>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="form-group">
+        <%= f.label :installment, "Installment" %><br>
+        <%= f.radio_button :installment, '1' %> <strong>Installment 1</strong>
+        &nbsp;&nbsp;&nbsp;
+        <%= f.radio_button :installment, '2' %> <strong>Installment 2</strong>
+        &nbsp;&nbsp;&nbsp;
+        <%= f.radio_button :installment, '1&2' %> <strong>Installment 1 & 2</strong>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="form-group">
+        <%= f.text_field :ga_percentage, class: "form-control", required: true, placeholder: "GA Percentage" %>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="form-group">
+        <%= f.text_field :ma_percentage, class: "form-control", required: true, placeholder: "MA Percentage" %>
+      </div>
+    </div>
+
+    <div class="col-md-3" style="margin-top: 10px;">
+      <div class="form-group">
+        <%= f.text_field :dm_percentage, class: "form-control", required: true, placeholder: "DM Percentage" %>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="form-group">
+        <%= f.text_field :hc_percentage, class: "form-control", required: true, placeholder: "HC Percentage" %>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="form-group">
+        <%= f.text_field :esa_percentage, class: "form-control", required: true, placeholder: "ESA Percentage" %>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="form-group">
+        <%= f.text_field :esp_percentage, class: "form-control", required: true, placeholder: "ESP Percentage" %>
+      </div>
+    </div>
+
+    <div class="col-md-12">
+      <%= f.submit "Allocate Year/Installment", class: "btn btn-primary", style: "margin-top: 10px;" %>
+    </div>
+  </div>
+<% end %>

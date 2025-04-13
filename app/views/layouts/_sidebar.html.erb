@@ -10,7 +10,7 @@
         <a href="<%=pza_admins_path%>" class="nav-link active">
           <i class="far fa-circle option-icon ms-3"></i> Dashboard
         </a>
-        <a href="#" class="nav-link"><i class="far fa-circle option-icon ms-3"></i> Print LZC Wise Report</a>
+        <a href="<%= pza_lzcwise_report_path %>" class="nav-link"><i class="far fa-circle option-icon ms-3"></i> Print LZC Wise Report</a>
       </div>
     </li>
 
@@ -21,7 +21,7 @@
       <div class="collapse" id="fundAllocationMenu" data-sidebar-target="menu">
         <a href="<%= new_pza_yearly_fund_allocation_path %>" class="nav-link"><i class="far fa-circle option-icon ms-3"></i> PZA Yearly Fund Allocation</a>
         <a href="#" class="nav-link"><i class="far fa-circle option-icon ms-3"></i>PZA Inst-Wise Allocation</a>
-        <a href="#" class="nav-link"><i class="far fa-circle option-icon ms-3"></i> Head Wise Allocation</a>
+        <a href="<%= head_wise_funds_path%>" class="nav-link"><i class="far fa-circle option-icon ms-3"></i> Head Wise Allocation</a>
         <a href="#" class="nav-link"><i class="far fa-circle option-icon ms-3"></i> Settled District Shares</a>
         <a href="#" class="nav-link"><i class="far fa-circle option-icon ms-3"></i> Merged District Shares</a>
         <a href="#" class="nav-link"><i class="far fa-circle option-icon ms-3"></i> District Fund Summary</a>
@@ -115,7 +115,7 @@
 
 .sidebar .nav-link {
   color: white;
-  padding: 10px 15px;
+  padding: 10px 10px;
   height: 52px;
 }
 

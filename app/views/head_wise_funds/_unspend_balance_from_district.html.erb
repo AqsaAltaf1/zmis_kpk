@@ -1,0 +1,53 @@
+
+<section class="content">
+<div class="container-fluid">
+  <div class="card">
+    <div class="card-header">
+      <h3 class="card-title">
+        Head Wise Fund Details - FY <%= @financial_year %> 
+        (Installment <%= @financial_installment %>)
+      </h3>
+    </div>
+    
+    <div class="card-body">
+      <table id="head-wise-funds-table" class="table table-bordered table-striped">
+        <thead>
+          <tr>
+            <th>S#</th>
+            <th>Account Head</th>
+            <th>Amount Allocated</th>
+            <th>Description</th>
+            <th>Date Added</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @head_wise_funds.each_with_index do |fund, index| %>
+            <tr>
+              <td><%= index + 1 %></td>
+              <td><%= fund.account_head %></td>
+              <td class="text-right">
+                <%= number_with_delimiter(fund.amount_allocated) %>
+              </td>
+              <td><%= fund.description %></td>
+              <td><%= fund.add_date&.strftime("%Y-%m-%d") %></td>
+              <td>
+                <%= link_to edit_head_wise_fund_path(fund), 
+                    class: 'btn btn-sm btn-info' do %>
+                  <i class="fas fa-edit"></i>
+                <% end %>
+                <%= link_to head_wise_fund_path(fund),
+                    method: :delete,
+                    data: { confirm: 'Are you sure?' },
+                    class: 'btn btn-sm btn-danger' do %>
+                  <i class="fas fa-trash"></i>
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</section>

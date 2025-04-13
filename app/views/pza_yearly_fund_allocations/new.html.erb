@@ -42,13 +42,13 @@
   <%= form_with model: PzaYearlyFundAllocation.new, local: true do |form| %>
     <h2 class="mt-3 mb-3 text-black">Add Yearly Fund Allocation</h2>
     <div class="form-group row mt-3">
-    <%= form.label :available_amount, "Available Amount", class: "col-md-3 col-form-label" %>
-    <div class="col-md-5">
-      <div class="form-control-plaintext" style="background-color: #e9ecef; padding: 0.375rem 0.75rem;">
-        <%= @total_pzf_received - @total_pzf_releases %>
+      <%= form.label :available_amount, "Available Amount", class: "col-md-3 col-form-label" %>
+      <div class="col-md-5">
+        <div class="form-control-plaintext" style="background-color: #e9ecef; padding: 0.375rem 0.75rem;">
+          <%= @total_pzf_received - @total_pzf_releases %>
+        </div>
       </div>
     </div>
-  </div>
   
 
   

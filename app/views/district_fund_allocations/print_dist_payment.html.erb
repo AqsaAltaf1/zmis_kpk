@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>District Payment Report</title>
+    <style>
+      table { width: 100%; border-collapse: collapse; }
+      th, td { border: 1px solid black; padding: 8px; }
+      th { background-color: #f2f2f2; }
+      .text-right { text-align: right; }
+      .report-header { text-align: center; margin-bottom: 20px; }
+    </style>
+  </head>
+  <body>
+    <div class="report-header">
+      <h2>District Payment Report</h2>
+      <h3>Financial Year: <%= @financial_year %> - Installment: <%= @financial_installment %></h3>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>S#</th>
+          <th>District</th>
+          <th>GA Amount</th>
+          <th>MA Amount</th>
+          <th>DM Amount</th>
+          <th>HC Amount</th>
+          <th>ESA Amount</th>
+          <th>ESP Amount</th>
+          <th>Admin Expenses</th>
+          <th>Total Fund</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @district_payments.each_with_index do |payment, index| %>
+          <tr>
+            <td><%= index + 1 %></td>
+            <td><%= payment.district.name %></td>
+            <td class="text-right"><%= number_with_delimiter(payment.ga_amount) %></td>
+            <td class="text-right"><%= number_with_delimiter(payment.ma_amount) %></td>
+            <td class="text-right"><%= number_with_delimiter(payment.dm_amount) %></td>
+            <td class="text-right"><%= number_with_delimiter(payment.hc_amount) %></td>
+            <td class="text-right"><%= number_with_delimiter(payment.esa_amount) %></td>
+            <td class="text-right"><%= number_with_delimiter(payment.esp_amount) %></td>
+            <td class="text-right"><%= number_with_delimiter(payment.admin_expenses) %></td>
+            <td class="text-right"><%= number_with_delimiter(payment.total_fund) %></td>
+            <td><%= payment.created_at.strftime("%Y-%m-%d") %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </body>
+</html> 

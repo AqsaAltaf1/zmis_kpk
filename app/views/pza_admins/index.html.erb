@@ -208,18 +208,7 @@
       <i class="fas fa-plus"></i>
     </div>
     <div id="financial-year-section" class="form-container" style="display: none;">
-      <select class="form-control mb-2">
-        <option>---Select Financial Year---</option>
-      </select>
-      <div class="form-check">
-        <input class="form-check-input" type="radio" name="installment" id="install1">
-        <label class="form-check-label" for="install1">Installment 1</label>
-      </div>
-      <div class="form-check">
-        <input class="form-check-input" type="radio" name="installment" id="install2">
-        <label class="form-check-label" for="install2">Installment 2</label>
-      </div>
-      <button class="btn btn-primary mt-2">Allocate Year/Installment</button>
+      <%= render "year_installments/form"%>
     </div>
   </div>
   <!-- Provincial Search -->
@@ -322,7 +311,14 @@
 $(document).ready(function () {
   $(".section-header").click(function () {
     let targetId = $(this).attr("data-target");
-    let target = $(targetId);
+    let target = $(t  <div class="form-group row mt-3">
+    <%= f.label :available_amount, "Available Amount", class: "col-md-3 col-form-label" %>
+    <div class="col-md-5">
+      <div class="form-control-plaintext" style="background-color: #e9ecef; padding: 0.375rem 0.75rem;">
+        <%= @total_pzf_received - @total_pzf_releases %>
+      </div>
+    </div>
+  </div>argetId);
 
     // If this section is already open, close it
     if (target.is(":visible")) {

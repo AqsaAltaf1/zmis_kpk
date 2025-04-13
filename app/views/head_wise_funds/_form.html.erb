@@ -1,0 +1,78 @@
+<%= form_with(model: @head_wise_fund, local: true) do |f| %>
+  <% if @head_wise_fund.errors.any? %>
+    <div class="alert alert-danger">
+      <h4><%= pluralize(@head_wise_fund.errors.count, "error") %> prohibited this allocation from being saved:</h4>
+      <ul>
+        <% @head_wise_fund.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-group row mt-3">
+    <%= f.label :budget_at_pza, "Budget At PZA", class: "col-md-3 col-form-label" %>
+    <div class="col-md-5">
+      <div class="form-control-plaintext" style="background-color: #e9ecef; padding: 0.375rem 0.75rem;">
+        <%= @total_pzf_received - @total_pzf_releases %>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-group row mt-3">
+    <%= f.label :account_head, class: 'col-sm-3 col-form-label' %>
+    <div class="col-sm-9">
+      <%= f.select :account_head, 
+          ['Health Care (Provincial Level)','Special Health Care Program','Administrative Expenditure (Salaries of Zakat Paid Staff & Chairmain LZCs Allowance)','Regular Zakat Fund', 'Natural Calamity Fund (NCF)'],
+          { include_blank: '---Select Account Head---' },
+          { class: 'form-control', required: true } %>
+    </div>
+  </div>
+
+  <div class="form-group row mt-3">
+    <%= f.label :financial_year, class: 'col-sm-3 col-form-label' %>
+    <div class="col-sm-9">
+      <%= f.text_field :financial_year, 
+          value: @financial_year,
+          class: 'form-control',
+          readonly: true %>
+    </div>
+  </div>
+
+  <div class="form-group row mt-3">
+    <%= f.label :installment, class: 'col-sm-3 col-form-label' %>
+    <div class="col-sm-9">
+      <%= f.text_field :installment,
+          value: @financial_installment,
+          class: 'form-control',
+          readonly: true %>
+    </div>
+  </div>
+
+  <div class="form-group row mt-3">
+    <%= f.label :amount_allocated, class: 'col-sm-3 col-form-label' %>
+    <div class="col-sm-9">
+      <%= f.number_field :amount_allocated,
+        class: 'form-control',
+        required: true,
+        min: 1,
+        max: (@total_pzf_received - @total_pzf_releases),
+        step: 1 %>
+    </div>
+  </div>
+
+  <div class="form-group row mt-3">
+    <%= f.label :description, class: 'col-sm-3 col-form-label' %>
+    <div class="col-sm-9">
+      <%= f.text_area :description, class: 'form-control', rows: 3 %>
+    </div>
+  </div>
+
+  <div class="form-group row mt-3">
+    <div class="col-sm-3"></div>
+    <div class="col-sm-9">
+      <%= f.submit class: 'btn btn-primary' %>
+      <%= link_to 'Cancel', head_wise_funds_path, class: 'btn btn-secondary' %>
+    </div>
+  </div>
+<% end %> 

@@ -1,2 +1,63 @@
-<h1>HeadWiseFunds#index</h1>
-<p>Find me in app/views/head_wise_funds/index.html.erb</p>
+
+
+
+
+<div class="content">
+	<%= render "layouts/navbar"%>
+</div>  
+<div class="container-fluid mb-5" style="background-color: hsl(218.77deg 61.8% 94.2%); height: 100vh; overflow-y: auto;">
+      
+	<div class="d-flex justify-content-between align-items-center mt-3">
+		<h5 style="font-size: 2.25rem; font-weight: 400; margin-top: 10px;">Welcome to Provincial Zakat Administration (PZA) Dashboard</h5>
+		<%= link_to "+Fund Deposit To PZF", new_head_wise_fund_path, class: "btn btn-primary", data: { turbo_frame: "remote_modal" }%>
+	</div>
+
+	<div class="row mt-3">
+		<div class="col-md-4">
+			<div class="card mb-3" style="max-width: 540px;">
+				<div class="row g-0 align-items-center">
+					<div class="col-md-2 text-start ps-4">
+						<i class="fas fa-file-invoice-dollar fa-3x text-primary"></i>
+					</div>
+					<div class="col-md-10">
+						<div class="card-body text-end">
+							<h5 class="card-title" style="font-size: 1.2rem;">Total Fund at PZF A/C #03</h5>
+							<h6 class="text-primary">277,809,118.00</h6>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="col-md-4">
+			<div class="card mb-3" style="max-width: 540px;">
+				<div class="row g-0 align-items-center">
+					<div class="col-md-2 text-start ps-4">
+						<i class="fas fa-money-bill-wave fa-3x text-success"></i>
+					</div>
+					<div class="col-md-10">
+						<div class="card-body text-end">
+							<h5 class="card-title" style="font-size: 1.2rem;">Total Expenditure from PZF A/C #03</h5>
+							<h6 class="text-success">5,428,394,507.00</h6>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="col-md-4">
+			<div class="card mb-3" style="max-width: 540px;">
+				<div class="row g-0 align-items-center">
+					<div class="col-md-2 text-start ps-4">
+						<i class="fas fa-wallet fa-3x text-danger"></i>
+					</div>
+					<div class="col-md-10">
+						<div class="card-body text-end">
+							<h5 class="card-title" style="font-size: 1.2rem;">PZF Balance as of Today</h5>
+							<h6 class="text-danger">-5,150,585,389.00</h6>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+  
+</div>

@@ -1,0 +1,85 @@
+<div class="content-wrapper">
+  <div class="content-header">
+    <div class="container-fluid">
+      <div class="row mb-2">
+        <div class="col-sm-6">
+          <h1>District Fund Allocation</h1>
+        </div>
+        <div class="col-sm-6">
+          <div class="float-right">
+            <%= link_to print_dist_payment_district_fund_allocations_path, 
+                        class: 'btn btn-primary',
+                        target: '_blank' do %>
+              <i class="fas fa-print"></i> Print Report
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="content">
+    <div class="container-fluid">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">District Payment Details - FY <%= @financial_year %> (Installment <%= @financial_installment %>)</h3>
+        </div>
+        
+        <div class="card-body">
+          <table id="district-payments-table" class="table table-bordered table-striped">
+            <thead>
+              <tr>
+                <th>S#</th>
+                <th>District</th>
+                <th>GA Amount</th>
+                <th>MA Amount</th>
+                <th>DM Amount</th>
+                <th>HC Amount</th>
+                <th>ESA Amount</th>
+                <th>ESP Amount</th>
+                <th>Admin Expenses</th>
+                <th>Total Fund</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% @district_payments.each_with_index do |payment, index| %>
+                <tr>
+                  <td><%= index + 1 %></td>
+                  <td><%= payment.district.name %></td>
+                  <td class="text-right"><%= number_with_delimiter(payment.ga_amount) %></td>
+                  <td class="text-right"><%= number_with_delimiter(payment.ma_amount) %></td>
+                  <td class="text-right"><%= number_with_delimiter(payment.dm_amount) %></td>
+                  <td class="text-right"><%= number_with_delimiter(payment.hc_amount) %></td>
+                  <td class="text-right"><%= number_with_delimiter(payment.esa_amount) %></td>
+                  <td class="text-right"><%= number_with_delimiter(payment.esp_amount) %></td>
+                  <td class="text-right"><%= number_with_delimiter(payment.admin_expenses) %></td>
+                  <td class="text-right"><%= number_with_delimiter(payment.total_fund) %></td>
+                  <td><%= payment.created_at.strftime("%Y-%m-%d") %></td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<% content_for :page_scripts do %>
+  <script>
+    $(document).ready(function() {
+      $('#district-payments-table').DataTable({
+        "responsive": true,
+        "autoWidth": false,
+        "pageLength": 10,
+        "order": [[0, "asc"]],
+        "language": {
+          "search": "Search:",
+          "lengthMenu": "Show _MENU_ entries per page",
+          "info": "Showing _START_ to _END_ of _TOTAL_ entries"
+        }
+      });
+    });
+  </script>
+<% end %> 
