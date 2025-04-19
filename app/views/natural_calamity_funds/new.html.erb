@@ -1,2 +1,70 @@
-<h1>NaturalCalamityFunds#new</h1>
-<p>Find me in app/views/natural_calamity_funds/new.html.erb</p>
+<%= render "layouts/remote_modal", title: "Natural Clamity Fund Allocatiob to District" do %>
+  
+  <%= form_with(model: NaturalCalamityFund.new, local: true) do |f| %>
+    <div class="form-group row mt-3">
+      <%= f.label :budget_for_ncf, "Budget Available for NCF", class: "col-md-3 col-form-label" %>
+      <div class="col-md-5">
+        <div class="form-control-plaintext" style="background-color: #e9ecef; padding: 0.375rem 0.75rem;">
+          <%= @total_allocated %>
+        </div>
+      </div>
+    </div>
+    <div class="row mb-3">
+      <label class="col-md-3 col-form-label">Selected District</label>
+      <div class="col-md-9">
+        <%= f.collection_select :district_id, 
+            District.active, :id, :district_name, 
+            { prompt: "Select District" }, 
+            class: "form-select", required: true %>
+      </div>
+    </div>
+
+    <div class="row mb-3">
+      <%= f.label :financial_year, class: "col-md-3 col-form-label" %>
+      <div class="col-md-9">
+        <%= f.text_field :financial_year,value: @financial_year, class: "form-control", placeholder: @financial_year, readonly: true %>
+      </div>
+    </div>
+
+    <div class="row mb-3">
+      <%= f.label :amount_allocated, class: "col-md-3 col-form-label" %>
+      <div class="col-md-9">
+      <%= f.number_field :amount_allocated, 
+      class: "form-control", 
+      min: 1, 
+      max: @total_allocated, 
+      required: true %>
+      </div>
+    </div>
+
+    <div class="row mb-3">
+      <%= f.label :cheque_no, class: "col-md-3 col-form-label" %>
+      <div class="col-md-9">
+        <%= f.text_field :cheque_no, class: "form-control", required: true %>
+      </div>
+    </div>
+
+    <div class="row mb-3">
+      <%= f.label :remarks, class: "col-md-3 col-form-label" %>
+      <div class="col-md-9">
+        <%= f.text_area :remarks, class: "form-control", rows: 3, required: true %>
+      </div>
+    </div>
+
+    <div class="row mb-3">
+      <%= f.label :add_date, class: "col-md-3 col-form-label" %>
+      <div class="col-md-9">
+        <%= f.date_field :add_date, class: "form-control", required: true, value: Date.today %>
+      </div>
+    </div>
+    <%= f.hidden_field :status, value: 1 %>
+    <div class="modal-footer">
+      <%= f.submit "Allocate Fund", class: "btn btn-primary" %>
+      <%= link_to "Cancel", natural_calamity_funds_path, class: "btn btn-secondary" %>
+    </div>
+
+  <% end %>
+
+
+<%end%>
+

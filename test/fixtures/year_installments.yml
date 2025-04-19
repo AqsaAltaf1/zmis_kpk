@@ -1,0 +1,25 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  financial_year: MyString
+  installment: MyString
+  ga_percentage: 9.99
+  ma_percentage: 9.99
+  dm_percentage: 9.99
+  hc_percentage: 9.99
+  esa_percentage: 9.99
+  esp_percentage: 9.99
+  add_date: 2025-04-13
+  status: 1
+
+two:
+  financial_year: MyString
+  installment: MyString
+  ga_percentage: 9.99
+  ma_percentage: 9.99
+  dm_percentage: 9.99
+  hc_percentage: 9.99
+  esa_percentage: 9.99
+  esp_percentage: 9.99
+  add_date: 2025-04-13
+  status: 1

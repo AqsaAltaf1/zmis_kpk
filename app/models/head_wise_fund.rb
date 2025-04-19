@@ -1,4 +1,5 @@
 class HeadWiseFund < ApplicationRecord
+  
   validates :account_head, presence: true
   validates :financial_year, presence: true
   validates :installment, presence: true
@@ -14,6 +15,20 @@ class HeadWiseFund < ApplicationRecord
   scope :by_year_and_installment, ->(year, installment) {
     where(financial_year: year, installment: installment)
   }
+
+  # Class methods for fund calculations
+  def self.regular_zakat_fund(year, installment)
+    by_year_and_installment(year, installment)
+      .where(account_head: 'Regular Zakat Fund')
+      .first&.amount_allocated || 0
+  end
+
+  def self.natural_calamity_fund(year, installment)
+    by_year_and_installment(year, installment)
+      .where(account_head: 'Natural Calamity Fund')
+      .first&.amount_allocated || 0
+  end
+
   private
 
   def set_balance_equal_to_allocated

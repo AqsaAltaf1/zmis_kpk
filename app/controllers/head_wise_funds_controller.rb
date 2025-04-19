@@ -25,16 +25,17 @@ class HeadWiseFundsController < ApplicationController
   end
 
   def create
+    @total_pzf_received = PzfFund.where(status: 1).sum(:payment_received)
+    @total_pzf_releases = PzaYearlyFundAllocation.where(status: 1).sum(:yearly_fund)
     @head_wise_fund = HeadWiseFund.new(head_wise_fund_params)
     @head_wise_fund.add_date = Date.current
     @head_wise_fund.status = 1
-
     if @head_wise_fund.save
       flash[:success] = 'Record Added Successfully!'
       redirect_to head_wise_funds_path
     else
       flash.now[:error] = 'Record already exists.'
-      render :new
+      redirect_to head_wise_funds_path
     end
   end
 

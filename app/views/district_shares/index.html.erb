@@ -1,2 +1,247 @@
-<h1>DistrictShares#index</h1>
-<p>Find me in app/views/district_shares/index.html.erb</p>
+<div class="content">
+  <%= render "layouts/navbar"%>
+</div>
+
+<div class="container-fluid mb-5" style="background-color: hsl(218.77deg 61.8% 94.2%); height: 100vh; overflow-y: auto;">
+  <h5 class="pt-4" style="font-size: 2.25rem; font-weight: 400;">
+    Share in Zakat Fund of Each District Based on Population
+    <span class="ms-5">
+      F/YEAR <b><%= @financial_year %></b> 
+      INSTALLMENT <b><%= @financial_installment %></b>
+    </span>
+  </h5>
+
+  <!-- Info Cards Row -->
+  <div class="row mt-4">
+    <!-- Population & RZF Card -->
+    <div class="col-lg-4 col-sm-6">
+      <div class="card">
+        <div class="card-body">
+          <div class="d-flex align-items-center">
+            <i class="fas fa-users fa-3x text-primary me-3"></i>
+            <div>
+              <h6 class="text-danger mb-1">Total Population</h6>
+              <div class="text-success">
+                Population: <span class="text-dark">
+                  <%= number_with_delimiter(@settled_population) %>
+                </span>
+              </div>
+              <div class="text-primary">
+                Total RZF: <span class="text-dark">
+                  <%= number_with_delimiter(@total_rzf_settled) %>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NCF Card -->
+    <div class="col-lg-4 col-sm-6">
+      <div class="card">
+        <div class="card-body">
+          <div class="d-flex align-items-center">
+            <i class="fas fa-hand-holding-medical fa-3x text-primary me-3"></i>
+            <div>
+              <h6 class="text-danger">
+                NCF Fund = <%= @total_allocated %>
+              </h6>
+              <div>
+                Disbursement: <%= number_with_delimiter(@ncf_disbursement) %>
+              </div>
+              <div>
+                Balance: <%= number_with_delimiter(@ncf_balance) %>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NCF Allocation Button -->
+    <div class="col-lg-4 col-sm-6">
+      <%= link_to new_natural_calamity_fund_path, 
+          class: "btn btn-primary w-100",
+          data: { turbo_frame: "remote_modal" } do %>
+        <i class="fa fa-plus"></i> Natural Calamity Fund Allocation
+      <% end %>
+    </div>
+  </div>
+
+  <div class="row mt-3">
+    <div class="col-lg-4 col-sm-6">
+      <div class="card">
+        <div class="card-body">
+          <div class="d-flex align-items-center">
+            <i class="fas fa-hand-holding-medical fa-3x text-primary me-3"></i>
+            <div>
+              <h6 class="text-danger">
+                NCF Fund = <%= @total_allocated %>
+              </h6>
+              <div>
+                Disbursement: <%= number_with_delimiter(@ncf_disbursement) %>
+              </div>
+              <div>
+                Balance: <%= number_with_delimiter(@ncf_balance) %>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4 col-sm-6">
+      <div class="card">
+        <div class="card-body">
+          <div class="d-flex align-items-center">
+            <i class="fas fa-hand-holding-medical fa-3x text-primary me-3"></i>
+            <div>
+              <h6 class="text-danger">
+                NCF Fund = <%= @total_allocated %>
+              </h6>
+              <div>
+                Disbursement: <%= number_with_delimiter(@ncf_disbursement) %>
+              </div>
+              <div>
+                Balance: <%= number_with_delimiter(@ncf_balance) %>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4 col-sm-6">
+      <div class="card">
+        <div class="card-body">
+          <div class="d-flex align-items-center">
+            <i class="fas fa-hand-holding-medical fa-3x text-primary me-3"></i>
+            <div>
+              <h6 class="text-danger">
+                NCF Fund = <%= @total_allocated %>
+              </h6>
+              <div>
+                Disbursement: <%= number_with_delimiter(@ncf_disbursement) %>
+              </div>
+              <div>
+                Balance: <%= number_with_delimiter(@ncf_balance) %>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row mt-3">
+    <div class="col-lg-4 col-sm-6">
+      <div class="card">
+        <div class="card-body">
+          <div class="d-flex align-items-center">
+            <i class="fas fa-hand-holding-medical fa-3x text-primary me-3"></i>
+            <div>
+              <h6 class="text-danger">
+                NCF Fund = <%= @total_allocated %>
+              </h6>
+              <div>
+                Disbursement: <%= number_with_delimiter(@ncf_disbursement) %>
+              </div>
+              <div>
+                Balance: <%= number_with_delimiter(@ncf_balance) %>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4 col-sm-6">
+      <div class="card">
+        <div class="card-body">
+          <div class="d-flex align-items-center">
+            <i class="fas fa-hand-holding-medical fa-3x text-primary me-3"></i>
+            <div>
+              <h6 class="text-danger">
+                NCF Fund = <%= @total_allocated %>
+              </h6>
+              <div>
+                Disbursement: <%= number_with_delimiter(@ncf_disbursement) %>
+              </div>
+              <div>
+                Balance: <%= number_with_delimiter(@ncf_balance) %>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4 col-sm-6">
+      <div class="card">
+        <div class="card-body">
+          <div class="d-flex align-items-center">
+            <i class="fas fa-hand-holding-medical fa-3x text-primary me-3"></i>
+            <div>
+              <h6 class="text-danger">
+                NCF Fund = <%= @total_allocated %>
+              </h6>
+              <div>
+                Disbursement: <%= number_with_delimiter(@ncf_disbursement) %>
+              </div>
+              <div>
+                Balance: <%= number_with_delimiter(@ncf_balance) %>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+	</div>
+
+  <!-- Fund Allocation Cards -->
+
+  <!-- District Shares Table -->
+  <div class="card mt-4">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <h3 class="card-title">District-wise Fund Distribution</h3>
+      <%= link_to print_district_shares_district_shares_path, 
+          class: "btn btn-sm btn-primary",
+          target: "_blank" do %>
+        <i class="fas fa-print"></i> Print Report
+      <% end %>
+    </div>
+
+    <div class="card-body">
+      <table id="district-shares-table" class="table table-bordered table-striped">
+        <thead>
+          <tr>
+            <th>S#</th>
+            <th>District</th>
+            <th>Population Ratio</th>
+            <th>GA NOBs</th>
+            <th>MA NOBs</th>
+            <th>GA Amount</th>
+            <th>MA Amount</th>
+            <th>DM Share</th>
+            <th>ES Share</th>
+            <th>HC Share</th>
+            <th>Total</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+   
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<% content_for :page_scripts do %>
+  <script>
+    $(document).ready(function() {
+      $('#district-shares-table').DataTable({
+        responsive: true,
+        autoWidth: false,
+        pageLength: 10,
+        order: [[0, "asc"]]
+      });
+    });
+  </script>
+<% end %>

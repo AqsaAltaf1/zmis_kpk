@@ -311,14 +311,7 @@
 $(document).ready(function () {
   $(".section-header").click(function () {
     let targetId = $(this).attr("data-target");
-    let target = $(t  <div class="form-group row mt-3">
-    <%= f.label :available_amount, "Available Amount", class: "col-md-3 col-form-label" %>
-    <div class="col-md-5">
-      <div class="form-control-plaintext" style="background-color: #e9ecef; padding: 0.375rem 0.75rem;">
-        <%= @total_pzf_received - @total_pzf_releases %>
-      </div>
-    </div>
-  </div>argetId);
+    let target = $(targetId);
 
     // If this section is already open, close it
     if (target.is(":visible")) {

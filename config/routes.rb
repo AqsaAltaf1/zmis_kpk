@@ -24,7 +24,12 @@ Rails.application.routes.draw do
   resources :disease_lists
   resources :district_passbooks
   resources :district_payments
-  resources :district_shares
+  resources :district_shares, only: [:index] do
+    collection do
+      post :manage_district_payment
+      get :print_district_shares
+    end
+  end
   resources :dist_hc_expenses
   resources :dist_head_wise_funds
   resources :dm_mustahiqeens
@@ -49,7 +54,7 @@ Rails.application.routes.draw do
   resources :mustahiqeens
   resources :mustahiqeen_details
   resources :mustahiqeen_payments
-  resources :natural_calamity_funds
+  resources :natural_calamity_funds, only: [:new, :create]
   resources :orphans
   resources :patients
   resources :posting_transfers
@@ -60,11 +65,6 @@ Rails.application.routes.draw do
   resources :pzf_funds
   resources :repeated_pt_lists
   resources :year_installments
-  resources :district_fund_allocations, only: [:index] do
-    collection do
-      get :print_dist_payment
-    end
-  end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
